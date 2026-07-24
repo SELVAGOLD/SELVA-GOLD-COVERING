@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SELVA GOLD COVERING | Wholesale Items</title>
+    
+    <!-- Reliable Vector PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+    <style>
+        /* --- General Reset & Styling --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #f4f6f9; color: #1e293b; -webkit-tap-highlight-color: transparent; }
+
+        header.main-branding {
+            background: linear-gradient(135deg, #ff8000 0%, #d97706 100%);
+            color: #fff;
+            padding: 15px 12px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        header.main-branding h1 { font-size: 1.5rem; margin-bottom: 2px; font-weight: 800; letter-spacing: 0.5px; }
+        header.main-branding p { font-size: 0.8rem; opacity: 0.9; }
+
+        /* --- Sticky Navigation Bar --- */
+        .top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 10px 12px;
+        }
+        .filter-rows-wrapper { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+        /* Mobile Action Bar */
+        .mobile-action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-toggle-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Cart Button */
+        .cart-btn {
+            background: #1e293b; color: #fff; border: none; padding: 8px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px;
+            white-space: nowrap;
+        }
+        .cart-count-badge { background: #ef4444; color: white; padding: 2px 6px; border-radius: 12px; font-size: 11px; }
+
+        /* Filter Panel */
+        .filter-panel-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 8px;
+        }
+
+        .search-container { width: 100%; }
+        .search-input {
+            width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none;
+        }
+
+        .rate-filter-container { display: flex; align-items: center; gap: 8px; }
+        .rate-label { font-weight: 700; font-size: 12px; color: #0f172a; text-transform: uppercase; }
+        .rate-input { width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none; }
+
+        /* Horizontal Scrollable Categories */
+        .header-selection { display: flex; flex-direction: column; gap: 4px; }
+        .selection-label { font-weight: 700; font-size: 11px; color: #0f172a; text-transform: uppercase; }
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .btn-group::-webkit-scrollbar { display: none; }
+
+        .group-btn {
+            padding: 6px 12px; border: 1px solid #cbd5e1; background-color: #fff; color: #475569;
+            border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .group-btn.active { background-color: #d97706; color: #ffffff; border-color: #d97706; }
+
+        .sub-type-panel { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px 10px; display: none; }
+
+        /* --- Main Content Layout --- */
+        .main-layout { max-width: 1400px; margin: 15px auto 30px auto; padding: 0 12px; }
+        .results-count { font-size: 0.9rem; color: #64748b; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; }
+        
+        /* Product Cards Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .product-card {
+            background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04); display: flex; flex-direction: column;
+        }
+        .product-img { width: 100%; height: 130px; object-fit: cover; background-color: #f1f5f9; }
+        .product-details { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+        
+        .card-top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
+        .design-badge { font-size: 0.7rem; font-weight: 700; color: #d97706; background: #fef3c7; padding: 2px 6px; border-radius: 4px; }
+        .stock-badge { font-size: 0.65rem; font-weight: 700; color: #166534; background: #dcfce7; padding: 2px 6px; border-radius: 4px; }
+        
+        .product-title { font-size: 0.9rem; color: #0f172a; font-weight: 700; line-height: 1.2; }
+        .product-meta { font-size: 0.75rem; color: #64748b; display: flex; flex-direction: column; gap: 2px; }
+        
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px dashed #e2e8f0; }
+        .price { font-size: 1.1rem; font-weight: 800; color: #b45309; }
+
+        /* Quantity Box Controls */
+        .cart-action-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+        .qty-box { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; }
+        .qty-btn { background: #f1f5f9; border: none; width: 32px; height: 36px; font-weight: 700; cursor: pointer; color: #334155; font-size: 16px; }
+        .qty-input { width: 32px; height: 36px; text-align: center; border: none; font-weight: 700; font-size: 13px; outline: none; }
+
+        .add-cart-btn {
+            flex-grow: 1; background: #d97706; color: white; border: none; height: 36px; border-radius: 6px;
+            font-size: 0.75rem; font-weight: 700; cursor: pointer;
+        }
+
+        /* --- Fullscreen Modal --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7);
+            display: none; justify-content: center; align-items: flex-end; z-index: 100;
+        }
+        .invoice-card {
+            background: #fff; width: 100%; max-width: 800px; max-height: 92vh; overflow-y: auto;
+            border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 15px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .bill-container { background: #ffffff; padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px; overflow-x: auto; }
+        .invoice-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 10px; }
+        .invoice-header h2 { font-size: 1.3rem; color: #0f172a; font-weight: 800; }
+        .invoice-header p { font-size: 0.8rem; color: #64748b; }
+        
+        .invoice-table { width: 100%; border-collapse: collapse; min-width: 100%; }
+        .invoice-table th, .invoice-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; font-size: 0.8rem; }
+        .invoice-table th { background-color: #f8fafc; font-weight: 700; color: #0f172a; }
+        .invoice-table td.num, .invoice-table th.num { text-align: right; }
+        .invoice-table td.center, .invoice-table th.center { text-align: center; }
+
+        .invoice-summary { text-align: right; font-size: 1.1rem; font-weight: 800; color: #b45309; margin-top: 10px; }
+        
+        .remove-btn {
+            background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 4px;
+            font-size: 0.75rem; font-weight: 700; cursor: pointer;
+        }
+
+        .modal-actions { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+        .pdf-btn, .share-btn, .close-btn { width: 100%; height: 44px; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; }
+        .pdf-btn { background: #0284c7; color: white; }
+        .share-btn { background: #25d366; color: white; }
+        .close-btn { background: #64748b; color: white; }
+
+        @media (min-width: 768px) {
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+            .product-img { height: 180px; }
+            .filter-toggle-btn { display: none; }
+            .filter-panel-content { display: flex !important; flex-direction: column; gap: 12px; }
+            .modal-overlay { align-items: center; padding: 20px; }
+            .invoice-card { border-radius: 8px; padding: 25px; }
+            .modal-actions { flex-direction: row; justify-content: flex-end; }
+            .pdf-btn, .share-btn, .close-btn { width: auto; padding: 0 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Header -->
+    <header class="main-branding">
+        <h1>SELVA GOLD COVERING (P) LTD</h1>
+        <p>Kammal And Kammal Jumky</p>
+    </header>
+
+    <!-- Top Sticky Control Structure -->
+    <header class="top-header">
+        <div class="filter-rows-wrapper">
+            
+            <!-- Mobile Action Bar -->
+            <div class="mobile-action-bar">
+                <button class="filter-toggle-btn" onclick="toggleMobileFilters()">
+                    ⚙️ Filters <span id="filter-arrow">▼</span>
+                </button>
+                <button class="cart-btn" onclick="openInvoiceModal()">
+                    🛒 View Cart <span class="cart-count-badge" id="cart-count">0</span>
+                </button>
+            </div>
+
+            <!-- Collapsible Filters Area -->
+            <div class="filter-panel-content" id="filter-panel" style="display: none;">
+                
+                <div class="search-container">
+                    <input type="text" id="design-search" class="search-input" placeholder="Search Design No... (e.g. KML5300034)" oninput="runFilters()">
+                </div>
+
+                <div class="rate-filter-container">
+                    <span class="rate-label">Rate (₹):</span>
+                    <input type="number" id="min-rate" class="rate-input" placeholder="Min" oninput="runFilters()">
+                    <span style="color: #94a3b8;">-</span>
+                    <input type="number" id="max-rate" class="rate-input" placeholder="Max" oninput="runFilters()">
+                </div>
+
+                <!-- Row 1: Item Types -->
+                <div class="header-selection">
+                    <span class="selection-label">Item Types:</span>
+                    <div class="btn-group" id="item-type-group">
+                        <button class="group-btn active" onclick="handleMainCategory('', this)">All Items</button>
+                        <button class="group-btn" onclick="handleMainCategory('PLAIN KAMMAL', this)">Plain Kammal</button>
+                        <button class="group-btn" onclick="handleMainCategory('AD STONE KAMMAL', this)">AD Stone Kammal</button>
+                        <button class="group-btn" onclick="handleMainCategory('PLAIN KAMMAL JIMKY', this)">Plain Kammal Jimky</button>
+                        <button class="group-btn" onclick="handleMainCategory('AD STONE JUMKY', this)">AD Stone Jumky</button>
+                        <button class="group-btn" onclick="handleMainCategory('IMPON JIMKY', this)">Impon Jimky</button>
+                        <button class="group-btn" onclick="handleMainCategory('IMPON KAMMAL', this)">Impon Kammal</button>
+                        <button class="group-btn" onclick="handleMainCategory('CHINA KAMMAL', this)">China Kammal</button>
+                        <button class="group-btn" onclick="handleMainCategory('CHINA DROPS', this)">China Drops</button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Sub-types -->
+                <div class="sub-type-panel" id="dynamic-sub-panel">
+                    <div class="header-selection">
+                        <span class="selection-label" id="sub-type-title">Sub Type:</span>
+                        <div class="btn-group" id="sub-filter-content"></div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Polish Types -->
+                <div class="header-selection">
+                    <span class="selection-label">Polish Type:</span>
+                    <div class="btn-group">
+                        <button class="group-btn active" data-all="true" onclick="handleMultiSelect('polish', '', this)">All Finish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Non Polish', this)">Non Polish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Micron Polish', this)">Micron Polish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Forming Polish', this)">Forming Polish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Silver Polish', this)">Silver Polish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Mat Polish', this)">Mat Polish</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Antique', this)">Antique</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Two Tone', this)">Two Tone</button>
+                        <button class="group-btn" onclick="handleMultiSelect('polish', 'Die Gold', this)">Die Gold</button>
+                    </div>
+                </div>
+
+                <!-- Row 3: Screw Types -->
+                <div class="header-selection">
+                    <span class="selection-label">Screw Type:</span>
+                    <div class="btn-group">
+                        <button class="group-btn active" data-all="true" onclick="handleMultiSelect('screw', '', this)">All Screws</button>
+                        <button class="group-btn" onclick="handleMultiSelect('screw', 'Screw', this)">Screw</button>
+                        <button class="group-btn" onclick="handleMultiSelect('screw', 'Pin Push', this)">Pin Push</button>
+                        <button class="group-btn" onclick="handleMultiSelect('screw', 'Hanging', this)">Hanging</button>
+                    </div>
+                </div>
+
+                <!-- Row 4: Color Types -->
+                <div class="header-selection">
+                    <span class="selection-label">Color:</span>
+                    <div class="btn-group">
+                        <button class="group-btn active" data-all="true" onclick="handleMultiSelect('color', '', this)">All Colors</button>
+                        <button class="group-btn" onclick="handleMultiSelect('color', 'No Color', this)">No Color</button>
+                        <button class="group-btn" onclick="handleMultiSelect('color', 'White', this)">White</button>
+                        <button class="group-btn" onclick="handleMultiSelect('color', 'Ruby White', this)">Ruby White</button>
+                        <button class="group-btn" onclick="handleMultiSelect('color', 'Ruby', this)">Ruby</button>
+                        <button class="group-btn" onclick="handleMultiSelect('color', 'Others', this)">Others</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Catalog Area -->
+    <main class="main-layout">
+        <div class="results-count" id="results-count">Loading items...</div>
+        <div class="products-grid" id="products-wrapper"></div>
+    </main>
+
+    <!-- Modal Cart & Invoice -->
+    <div class="modal-overlay" id="invoice-modal">
+        <div class="invoice-card">
+            
+            <div class="bill-container">
+                <div class="invoice-header">
+                    <h2>SELVA GOLD COVERING (P) LTD</h2>
+                    <p>Wholesale Order ESTIMATE BILL</p>
+                </div>
+
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>DESIGN NO</th>
+                            <th>PRODUCT NAME</th>
+                            <th class="num">QTY</th>
+                            <th class="num">RATE (₹)</th>
+                            <th class="num">TOTAL (₹)</th>
+                            <th class="center">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-table-body">
+                        <!-- Dynamic Cart Entries -->
+                    </tbody>
+                </table>
+
+                <div class="invoice-summary" id="invoice-grand-total">Grand Total: ₹0</div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="pdf-btn" onclick="downloadPDFBill()">📄 Save PDF Bill</button>
+                <button class="share-btn" onclick="sharePDFFile()">📱 Share PDF File</button>
+                <button class="close-btn" onclick="closeInvoiceModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // Sample Inventory updated with FILTER TYPES.xlsx options
+        const inventoryDB = [
+            { id: 1, designNo: 'KML5000001', name: 'Small Round Kammal', type: 'PLAIN KAMMAL', subType: 'SMALL ROUND KAMMAL', polish: 'Micron Polish', screw: 'Screw', color: 'No Color', rate: 120, stock: 45 },
+            { id: 2, designNo: 'KML5462579', name: 'Fancy Kammal Design', type: 'PLAIN KAMMAL', subType: 'FANCY KAMMAL', polish: 'Mat Polish', screw: 'Pin Push', color: 'No Color', rate: 180, stock: 18 },
+            { id: 3, designNo: 'KML5261550', name: 'Manga Kammal Traditional', type: 'PLAIN KAMMAL', subType: 'MANGA KAMMAL', polish: 'Antique', screw: 'Screw', color: 'No Color', rate: 350, stock: 12 },
+            { id: 4, designNo: 'KML5065307', name: 'Seven Stone Kammal', type: 'AD STONE KAMMAL', subType: 'SEVEN STONE KAMMAL', polish: 'Micron Polish', screw: 'Pin Push', color: 'White', rate: 250, stock: 30 },
+            { id: 5, designNo: 'KML5066403', name: 'Double Tukker Kammal', type: 'AD STONE KAMMAL', subType: 'DOUBLE TUKKER KAMMAL', polish: 'Micron Polish', screw: 'Screw', color: 'Ruby White', rate: 320, stock: 25 },
+            { id: 6, designNo: 'KML5009004', name: 'Chain Jumky Classic', type: 'PLAIN KAMMAL JIMKY', subType: 'CHAIN JUMKY', polish: 'Forming Polish', screw: 'Hanging', color: 'No Color', rate: 210, stock: 50 },
+            { id: 7, designNo: 'KML5300034', name: 'Small Handmade Jumky', type: 'PLAIN KAMMAL JIMKY', subType: 'SMALL HANDMADE JUMKY', polish: 'Mat Polish', screw: 'Screw', color: 'No Color', rate: 190, stock: 22 },
+            { id: 8, designNo: 'KML5070188', name: 'Big AD Jumky Bridal', type: 'AD STONE JUMKY', subType: 'BIG AD JUMKY', polish: 'Two Tone', screw: 'Screw', color: 'Ruby White', rate: 650, stock: 10 },
+            { id: 9, designNo: 'KML5211836', name: 'Chandbali AD Jumky', type: 'AD STONE JUMKY', subType: 'CHANDBALI', polish: 'Silver Polish', screw: 'Pin Push', color: 'White', rate: 480, stock: 35 },
+            { id: 10, designNo: 'KML5247251', name: 'Impon Small Jumky', type: 'IMPON JIMKY', subType: 'SMALL JUMKY', polish: 'Micron Polish', screw: 'Screw', color: 'Ruby', rate: 320, stock: 20 },
+            { id: 11, designNo: 'KML5685489', name: 'Impon Annam Designs', type: 'IMPON JIMKY', subType: 'ANNAM DESIGNS', polish: 'Antique', screw: 'Hanging', color: 'Ruby White', rate: 590, stock: 9 },
+            { id: 12, designNo: 'KML5217074', name: '7 Stone Impon Kammal', type: 'IMPON KAMMAL', subType: '7 STONE KAMMAL', polish: 'Micron Polish', screw: 'Screw', color: 'Ruby White', rate: 380, stock: 40 },
+            { id: 13, designNo: 'KML5224006', name: 'Small Imp Studs', type: 'CHINA KAMMAL', subType: 'SMALL IMP STUDS', polish: 'Die Gold', screw: 'Pin Push', color: 'Others', rate: 150, stock: 60 },
+            { id: 14, designNo: 'KML5224008', name: 'Imp Plain Bali', type: 'CHINA DROPS', subType: 'IMP PLAIN BALI', polish: 'Non Polish', screw: 'Hanging', color: 'No Color', rate: 130, stock: 40 }
+        ];
+
+        // All Dynamic Sub-Types extracted from FILTER TYPES.xlsx
+        const subTypeConfigurations = {
+            'PLAIN KAMMAL': [
+                'SMALL ROUND KAMMAL', 'MEDIUM ROUND KAMMAL', 'BIG ROUND KAMMAL', 'FANCY KAMMAL',
+                'PARA STONE KAMMAL', 'MANGA KAMMAL', 'J TYPE KAMMAL', 'SMALL MOTTU KAMMAL',
+                'MEDIUM MOTTU KAMMAL', 'BIG MOTTU KAMMAL', 'CORANA KAMMAL', 'SURIYAN KAMMAL',
+                'PALAKKA KAMMAL', 'COIN KAMMAL'
+            ],
+            'AD STONE KAMMAL': [
+                'SEVEN STONE KAMMAL', 'J TYPE KAMMAL', 'DOUBLE TUKKER KAMMAL', 'CHANGEABLE KAMMAL',
+                'SMALL SINGLE STONE', 'MEDIUM SINGLE STONE', 'BIG SINGLE STONE', 'PEARL DESIGN',
+                'SMALL ROUND KAMMAL', 'MEDIUM ROUND KAMMAL', 'BIG ROUND KAMMAL', 'BABY STUD',
+                'COIN KAMMAL', 'FLOWER DESIGN'
+            ],
+            'PLAIN KAMMAL JIMKY': [
+                'CHAIN JUMKY', 'SMALL JUMKY', 'MEDIUM JUMKY', 'BIG JUMKY', 'PEARL JUMKY',
+                'STEP JUMKY', 'SMALL HANDMADE JUMKY', 'MEDIUM HANDMADE JUMKY', 'BIG HANDMADE JUMKY',
+                'HANDMADE STEP JUMKY', 'PEARL HANGING JUMKY', 'DUBAI DESIGNS', 'CORONO KAMMAL',
+                '2 IN 1 KAMMAL', 'KERALA JUMKY', 'CHAIN DROP DESIGN', 'LAKSHMI JUMKY',
+                'CRYTAL HANGING', 'PLAIN BALI', 'BALI WITH DROP', 'PALAKKA JUMKY',
+                'SINDHUJA KAMMAL', 'PLAIN DROP', 'SINGLE AND DOUBLE CHAIN DROP', 'JUMKY ONLY',
+                'GRAPES KAMMAL', 'PALAKKA DROPS'
+            ],
+            'AD STONE JUMKY': [
+                'SMALL SINGLE STONE JUMKY', 'MEDIUM SINGLE STONE JUMKY', 'BIG SINGLE STONE JUMKY',
+                'SINGLE STONE DROPS', 'SMALL AD JUMKY', 'MEDIUM AD JUMKY', 'BIG AD JUMKY',
+                'SEVEN STONE STUD WITH PLAIN JUMKY', 'STONE FANCY DESIGNS', 'STONE BALL HANGINGS',
+                'TITANIC', 'STONE PEARL JUMKY', 'SINGLE STONE STEP JUMKY', 'CHANDBALI',
+                'J TYPE DROPS', 'AD STONE BALI', 'AD STONE BALI WITH DROPS', 'AD PEARLS HANGINGS',
+                'AD STONE CHAIN DROPS DESIGNS', 'RAIN DROP DESIGNS'
+            ],
+            'IMPON JIMKY': [
+                'SMALL JUMKY', 'MEDIUM JUMKY', 'BIG JUMKY', 'IMPON DROPS',
+                'IMPON KAMMAL WITH PLAIN JUMKY', 'VISIRI KAMMAL', 'ANNAM DESIGNS',
+                'IMPON STONE CHAIN DROPS', 'IMPON CHAIN JUMKY', 'KEMP AND PEARL JUMKY',
+                'IMPON JUMKY WITH MATTAL'
+            ],
+            'IMPON KAMMAL': [
+                '7 STONE KAMMAL', '26 STONE KAMMAL', '28 STONE KAMMAL', '32 STONE KAMMAL',
+                '38 STONE KAMMAL', '44 STONE KAMMAL', '50 STONE KAMMAL', '72 STONE KAMMAL',
+                'IMPON FANCY KAMMAL', 'IMPON ANNAM KAMMAL', 'IMPON PEARL KAMMAL', 'IMPON J TYPE'
+            ],
+            'CHINA KAMMAL': [
+                'SMALL IMP STUDS', 'MEDIUM IMP STUDS', 'BIG IMP STUDS',
+                'SMALL IMP SILVER STUDS', 'MEDIUM IMP SILVER STUDS', 'BIG IMP SILVER STUDS',
+                'IMP FANCY STUDS'
+            ],
+            'CHINA DROPS': [
+                'IMP PLAIN BALI', 'IMP STONE BALI', 'IMP SILVER AD BALI',
+                'IMP STONE HANGINGS', 'IMP CHAIN DROPS', 'IMP PEARL HANGINGS',
+                'IMP STONE BALI WITH HANGINGS'
+            ]
+        };
+
+        const activeFilters = { itemType: '', subTypes: [], polish: [], screw: [], color: [], minRate: null, maxRate: null, designNo: '' };
+        let shoppingCart = {}; 
+
+        function toggleMobileFilters() {
+            const panel = document.getElementById('filter-panel');
+            const arrow = document.getElementById('filter-arrow');
+            if (panel.style.display === 'none' || panel.style.display === '') {
+                panel.style.display = 'flex';
+                arrow.innerText = '▲';
+            } else {
+                panel.style.display = 'none';
+                arrow.innerText = '▼';
+            }
+        }
+
+        function alterQty(itemId, delta) {
+            const input = document.getElementById(`qty-${itemId}`);
+            let val = parseInt(input.value) || 1;
+            val = Math.max(1, val + delta);
+            input.value = val;
+        }
+
+        function addToCart(itemId, button) {
+            const item = inventoryDB.find(p => p.id === itemId);
+            const qtyInput = document.getElementById(`qty-${itemId}`);
+            const selectedQty = parseInt(qtyInput.value) || 1;
+
+            if (selectedQty > item.stock) {
+                alert(`Cannot add ${selectedQty} units. Only ${item.stock} items in stock.`);
+                return;
+            }
+
+            if (shoppingCart[itemId]) {
+                shoppingCart[itemId].qty += selectedQty;
+            } else {
+                shoppingCart[itemId] = { item: item, qty: selectedQty };
+            }
+
+            updateCartBadge();
+
+            const originalText = button.innerText;
+            button.innerText = "Added ✓";
+            button.style.backgroundColor = "#16a34a";
+            setTimeout(() => {
+                button.innerText = originalText;
+                button.style.backgroundColor = "";
+            }, 1000);
+        }
+
+        function removeFromCart(itemId) {
+            delete shoppingCart[itemId];
+            updateCartBadge();
+            openInvoiceModal();
+        }
+
+        function updateCartBadge() {
+            const totalItemsInCart = Object.values(shoppingCart).reduce((sum, entry) => sum + entry.qty, 0);
+            document.getElementById('cart-count').innerText = totalItemsInCart;
+        }
+
+        function renderGrid(products) {
+            const wrapper = document.getElementById('products-wrapper');
+            const countText = document.getElementById('results-count');
+            
+            wrapper.innerHTML = "";
+            countText.innerText = `Showing ${products.length} Items`;
+
+            if(products.length === 0) {
+                wrapper.innerHTML = "<p style='grid-column: 1/-1; padding: 15px; color:#94a3b8;'>No products found matching filters.</p>";
+                return;
+            }
+
+            products.forEach(item => {
+                const bgColor = item.polish === 'Two Tone' ? 'fbcfe8' : (item.polish === 'Antique' ? 'fed7aa' : 'f1f5f9');
+                const imgSrc = `https://via.placeholder.com/300x200/${bgColor}/334155?text=${item.designNo}`;
+                
+                const cardHTML = `
+                    <div class="product-card">
+                        <img src="${imgSrc}" alt="${item.name}" class="product-img">
+                        <div class="product-details">
+                            <div class="card-top-row">
+                                <span class="design-badge">${item.designNo}</span>
+                                <span class="stock-badge">Stock: ${item.stock}</span>
+                            </div>
+                            <h3 class="product-title">${item.name}</h3>
+                            <div class="product-meta">
+                                <span>${item.polish} | ${item.screw}</span>
+                                <span style="font-size: 0.7rem; color: #d97706;">Color: ${item.color}</span>
+                            </div>
+                            <div class="price-row">
+                                <span class="price">₹${item.rate}</span>
+                            </div>
+                            <div class="cart-action-row">
+                                <div class="qty-box">
+                                    <button class="qty-btn" onclick="alterQty(${item.id}, -1)">-</button>
+                                    <input type="number" id="qty-${item.id}" class="qty-input" value="1" min="1">
+                                    <button class="qty-btn" onclick="alterQty(${item.id}, 1)">+</button>
+                                </div>
+                                <button class="add-cart-btn" onclick="addToCart(${item.id}, this)">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                wrapper.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        function openInvoiceModal() {
+            const modal = document.getElementById('invoice-modal');
+            const tbody = document.getElementById('invoice-table-body');
+            const grandTotalElement = document.getElementById('invoice-grand-total');
+
+            tbody.innerHTML = "";
+            let grandTotal = 0;
+            const cartEntries = Object.values(shoppingCart);
+
+            if (cartEntries.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8;">Cart is empty.</td></tr>`;
+                grandTotalElement.innerText = "Grand Total: ₹0";
+            } else {
+                cartEntries.forEach(entry => {
+                    const lineTotal = entry.qty * entry.item.rate;
+                    grandTotal += lineTotal;
+
+                    const rowHTML = `
+                        <tr>
+                            <td><strong>${entry.item.designNo}</strong></td>
+                            <td>${entry.item.name}</td>
+                            <td class="num">${entry.qty}</td>
+                            <td class="num">₹${entry.item.rate}</td>
+                            <td class="num"><strong>₹${lineTotal}</strong></td>
+                            <td class="center">
+                                <button class="remove-btn" onclick="removeFromCart(${entry.item.id})">🗑️ Remove</button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.insertAdjacentHTML('beforeend', rowHTML);
+                });
+
+                grandTotalElement.innerText = `Grand Total: ₹${grandTotal}`;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoice-modal').style.display = 'none';
+        }
+
+        /* Pure Vector PDF Generator (jsPDF + AutoTable) */
+        function generatePDFDocument() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+
+            // Title Header
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(18);
+            doc.setTextColor(15, 23, 42);
+            doc.text("SELVA GOLD COVERING (P) LTD", 105, 18, { align: "center" });
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.setTextColor(100, 116, 139);
+            doc.text("Wholesale Order ESTIMATE BILL", 105, 24, { align: "center" });
+
+            // Line Divider
+            doc.setDrawColor(217, 119, 6);
+            doc.setLineWidth(0.8);
+            doc.line(14, 28, 196, 28);
+
+            // Table Data Structure
+            const cartEntries = Object.values(shoppingCart);
+            let grandTotal = 0;
+
+            const tableRows = cartEntries.map(entry => {
+                const lineTotal = entry.qty * entry.item.rate;
+                grandTotal += lineTotal;
+                return [
+                    entry.item.designNo,
+                    entry.item.name,
+                    entry.qty.toString(),
+                    `Rs. ${entry.item.rate}`,
+                    `Rs. ${lineTotal}`
+                ];
+            });
+
+            // AutoTable Rendering
+            doc.autoTable({
+                startY: 33,
+                head: [['DESIGN NO', 'PRODUCT NAME', 'QTY', 'RATE', 'TOTAL']],
+                body: tableRows,
+                theme: 'grid',
+                headStyles: {
+                    fillColor: [217, 119, 6],
+                    textColor: [255, 255, 255],
+                    fontStyle: 'bold',
+                    fontSize: 9
+                },
+                bodyStyles: {
+                    fontSize: 9,
+                    textColor: [30, 41, 59]
+                },
+                columnStyles: {
+                    2: { halign: 'right' },
+                    3: { halign: 'right' },
+                    4: { halign: 'right', fontStyle: 'bold' }
+                }
+            });
+
+            // Grand Total Footer
+            const finalY = doc.lastAutoTable.finalY + 10;
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.setTextColor(180, 83, 9);
+            doc.text(`Grand Total: Rs. ${grandTotal}`, 196, finalY, { align: "right" });
+
+            return doc;
+        }
+
+        function downloadPDFBill() {
+            const cartEntries = Object.values(shoppingCart);
+            if (cartEntries.length === 0) { alert("Cart is empty!"); return; }
+
+            const doc = generatePDFDocument();
+            doc.save(`Selva_Gold_Bill_${Date.now()}.pdf`);
+        }
+
+        async function sharePDFFile() {
+            const cartEntries = Object.values(shoppingCart);
+            if (cartEntries.length === 0) { alert("Cart is empty!"); return; }
+
+            const doc = generatePDFDocument();
+            const filename = `Selva_Gold_Bill_${Date.now()}.pdf`;
+            const pdfBlob = doc.output('blob');
+
+            const file = new File([pdfBlob], filename, { type: 'application/pdf' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        files: [file],
+                        title: 'Wholesale Bill',
+                        text: 'Attached is your Wholesale Invoice PDF.'
+                    });
+                } catch (err) {
+                    console.error("Share error:", err);
+                }
+            } else {
+                downloadPDFBill();
+            }
+        }
+
+        function handleMainCategory(categoryKey, buttonElement) {
+            const siblings = buttonElement.parentElement.querySelectorAll('.group-btn');
+            siblings.forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
+
+            activeFilters.itemType = categoryKey;
+            activeFilters.subTypes = []; 
+
+            const panel = document.getElementById('dynamic-sub-panel');
+            const container = document.getElementById('sub-filter-content');
+
+            if (categoryKey && subTypeConfigurations[categoryKey]) {
+                const subList = subTypeConfigurations[categoryKey];
+                let buttonsHTML = `<button class="group-btn active" data-all="true" onclick="handleMultiSelect('subTypes', '', this)">All ${categoryKey}</button>`;
+                
+                subList.forEach(sub => {
+                    buttonsHTML += `<button class="group-btn" onclick="handleMultiSelect('subTypes', '${sub}', this)">${sub}</button>`;
+                });
+
+                container.innerHTML = buttonsHTML;
+                panel.style.display = 'block';
+            } else {
+                container.innerHTML = '';
+                panel.style.display = 'none';
+            }
+            runFilters();
+        }
+
+        function handleMultiSelect(filterArrayKey, value, clickedButton) {
+            const buttonGroup = clickedButton.parentElement;
+            const allButton = buttonGroup.querySelector('[data-all="true"]');
+            
+            if (clickedButton === allButton) {
+                const buttons = buttonGroup.querySelectorAll('.group-btn');
+                buttons.forEach(btn => btn.classList.remove('active'));
+                allButton.classList.add('active');
+                activeFilters[filterArrayKey] = [];
+            } else {
+                clickedButton.classList.toggle('active');
+                if (allButton) allButton.classList.remove('active');
+                
+                if (clickedButton.classList.contains('active')) {
+                    if (!activeFilters[filterArrayKey].includes(value)) activeFilters[filterArrayKey].push(value);
+                } else {
+                    activeFilters[filterArrayKey] = activeFilters[filterArrayKey].filter(val => val !== value);
+                }
+                
+                if (activeFilters[filterArrayKey].length === 0 && allButton) {
+                    allButton.classList.add('active');
+                }
+            }
+            runFilters();
+        }
+
+        function runFilters() {
+            activeFilters.minRate = document.getElementById('min-rate').value ? parseFloat(document.getElementById('min-rate').value) : null;
+            activeFilters.maxRate = document.getElementById('max-rate').value ? parseFloat(document.getElementById('max-rate').value) : null;
+            activeFilters.designNo = document.getElementById('design-search').value.trim().toLowerCase();
+
+            const filteredData = inventoryDB.filter(item => {
+                if (activeFilters.itemType && item.type !== activeFilters.itemType) return false;
+                if (activeFilters.subTypes.length > 0 && !activeFilters.subTypes.includes(item.subType)) return false;
+                if (activeFilters.polish.length > 0 && !activeFilters.polish.includes(item.polish)) return false;
+                if (activeFilters.screw.length > 0 && !activeFilters.screw.includes(item.screw)) return false;
+                if (activeFilters.color.length > 0 && !activeFilters.color.includes(item.color)) return false;
+                if (activeFilters.minRate && item.rate < activeFilters.minRate) return false;
+                if (activeFilters.maxRate && item.rate > activeFilters.maxRate) return false;
+                if (activeFilters.designNo && !item.designNo.toLowerCase().includes(activeFilters.designNo)) return false;
+
+                return true;
+            });
+
+            renderGrid(filteredData);
+        }
+
+        window.onload = () => { 
+            if (window.innerWidth >= 768) {
+                document.getElementById('filter-panel').style.display = 'flex';
+            }
+            runFilters(); 
+        };
+    </script>
+</body>
+</html>
